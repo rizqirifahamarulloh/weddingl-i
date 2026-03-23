@@ -1,0 +1,113 @@
+# 🔥 Panduan Setup Firebase untuk Wedding Wishes
+
+## Langkah-langkah Setup Firebase (GRATIS)
+
+### 1. Buat Project Firebase
+1. Buka [Firebase Console](https://console.firebase.google.com/)
+2. Login dengan akun Google
+3. Klik **"Create a project"** (atau "Buat project")
+4. Beri nama project: `wedding-lastri-iwan`
+5. Disable Google Analytics (tidak perlu) → Klik **"Create project"**
+
+### 2. Buat Realtime Database
+1. Di sidebar kiri, klik **"Build"** → **"Realtime Database"**
+2. Klik **"Create Database"**
+3. Pilih lokasi: **Singapore (asia-southeast1)** ← terdekat dari Indonesia
+4. Pilih **"Start in test mode"** → Klik **"Enable"**
+
+> [!IMPORTANT]
+> Test mode memungkinkan siapa saja membaca & menulis data selama 30 hari. Setelah itu, update rules-nya (lihat langkah 5).
+
+### 3. Daftarkan Web App
+1. Di halaman utama project, klik ikon **Web** (`</>`)
+2. Beri nama app: `wedding-web`
+3. **JANGAN** centang Firebase Hosting
+4. Klik **"Register app"**
+5. Anda akan melihat konfigurasi seperti ini:
+
+```javascript
+const firebaseConfig = {
+    apiKey: "AIzaSy.....................",
+    authDomain: "wedding-lastri-iwan.firebaseapp.com",
+    databaseURL: "https://wedding-lastri-iwan-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "wedding-lastri-iwan",
+    storageBucket: "wedding-lastri-iwan.appspot.com",
+    messagingSenderId: "123456789012",
+    appId: "1:123456789012:web:abcdef1234567890"
+};
+```
+
+### 4. Update Konfigurasi di [index.html](file:///d:/weddinglastri-iwan/index.html)
+Cari bagian `FIREBASE CONFIG & INIT` di file [index.html](file:///d:/weddinglastri-iwan/index.html) dan ganti nilai-nilai **placeholder** dengan yang Anda dapat dari langkah 3:
+
+```javascript
+const firebaseConfig = {
+    apiKey: "GANTI_DENGAN_API_KEY_ANDA",
+    authDomain: "GANTI_DENGAN_AUTH_DOMAIN_ANDA",
+    databaseURL: "GANTI_DENGAN_DATABASE_URL_ANDA",
+    projectId: "GANTI_DENGAN_PROJECT_ID_ANDA",
+    storageBucket: "GANTI_DENGAN_STORAGE_BUCKET_ANDA",
+    messagingSenderId: "GANTI_DENGAN_MESSAGING_SENDER_ID_ANDA",
+    appId: "GANTI_DENGAN_APP_ID_ANDA"
+};
+```
+
+> [!CAUTION]
+> Pastikan `databaseURL` sesuai dengan URL yang ditampilkan di Firebase Console → Realtime Database.
+
+### 5. Set Security Rules (Opsional tapi Direkomendasikan)
+Di Firebase Console → Realtime Database → tab **"Rules"**, set rules berikut:
+
+```json
+{
+  "rules": {
+    "wishes": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["time"]
+    }
+  }
+}
+```
+
+Rules ini memungkinkan:
+- ✅ Semua orang bisa **membaca** ucapan
+- ✅ Semua orang bisa **menulis** ucapan baru
+- ✅ Data diindex berdasarkan **waktu**
+
+---
+
+## 📋 Cara Melihat Data RSVP (Admin Panel)
+
+Untuk melihat semua data yang masuk, buka website Anda dengan parameter `?admin=true`:
+
+```
+https://url-website-anda.com/?admin=true
+```
+
+Atau jika di local:
+```
+http://localhost:5500/?admin=true
+```
+
+Admin panel akan menampilkan:
+- 📊 Statistik: Hadir / Tidak Hadir / Masih Ragu
+- 👥 Total estimasi tamu yang akan hadir
+- 📋 Tabel lengkap semua data RSVP
+
+Anda juga bisa melihat data langsung di **Firebase Console** → **Realtime Database**.
+
+---
+
+## ✅ Fitur yang Sudah Diimplementasi
+
+| Fitur | Keterangan |
+|-------|-----------|
+| ☁️ Cloud Database | Data tersimpan di Firebase (bukan localStorage) |
+| 🔄 Real-time | Ucapan baru otomatis muncul di semua perangkat |
+| 📋 Admin Panel | Lihat semua data RSVP via `?admin=true` |
+| 📊 Statistik | Jumlah hadir/tidak hadir/ragu + total tamu |
+| ⏰ Timestamp | Waktu ucapan ditampilkan relatif (misal "5 menit lalu") |
+| 🎨 Badge Berwarna | Hijau=Hadir, Merah=Tidak Hadir, Kuning=Ragu |
+| ⏳ Loading State | Animasi loading saat memuat ucapan |
+| 🛡️ XSS Protection | Input user di-escape untuk keamanan |

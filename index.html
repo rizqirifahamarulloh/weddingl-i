@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Undangan Pernikahan Lastri & Budi - Bersama ini kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.">
+    <title>The Wedding of Lastri & Iwan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --dark: #0a0a0a;
+            --dark-card: #111111;
+            --white: #ffffff;
+            --white-soft: rgba(255, 255, 255, 0.85);
+            --white-muted: rgba(255, 255, 255, 0.5);
+            --red: #d4213d;
+            --red-dark: #b81c33;
+            --gold: #c9a96e;
+            --blue-glow: rgba(0, 120, 255, 0.15);
+            --font-display: 'Poppins', sans-serif;
+            --font-serif: 'Poppins', sans-serif;
+            --font-sans: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        /* Prevent scroll when cover is shown */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* ============================================
+           COVER / ENVELOPE
+        ============================================ */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 2rem;
+        }
+
+        #cover.hidden {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .cover-the {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 0.2rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 0.2s ease forwards;
+        }
+
+        .cover-wedding {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 12vw, 4.5rem);
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0.2rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 0.4s ease forwards;
+        }
+
+        .cover-names {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 5vw, 2rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 0.6s ease forwards;
+        }
+
+        .cover-photos {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 0.8s ease forwards;
+        }
+
+        .cover-photo-box {
+            width: clamp(100px, 30vw, 140px);
+            height: clamp(100px, 30vw, 140px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cover-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover-kepada {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            margin-bottom: 0.2rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 1s ease forwards;
+        }
+
+        .cover-tamu {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--red);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 1.1s ease forwards;
+        }
+
+        .btn-buka {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: coverFadeIn 0.8s 1.3s ease forwards;
+        }
+
+        .btn-buka:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .btn-buka svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        @keyframes coverFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           MAIN WRAPPER
+        ============================================ */
+        #main-wrapper {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ============================================
+           HERO / OPENING SECTION
+        ============================================ */
+        #hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 70vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 0 20px 30px;
+            position: relative;
+        }
+
+        .hero-the {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 0;
+        }
+
+        .hero-wedding {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 11vw, 4rem);
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0;
+        }
+
+        .hero-names {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 7vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-date-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .badge-red {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-date-text {
+            font-size: 0.85rem;
+            color: var(--white-soft);
+        }
+
+        .hero-desc {
+            font-size: 0.82rem;
+            color: var(--white-soft);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Navigation Buttons */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .nav-pill {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .nav-pill:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* ============================================
+           SECTION COMMON
+        ============================================ */
+        .section {
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .section-title-big {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 7vw, 2.2rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .divider-line {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 1.5rem 0;
+        }
+
+        /* ============================================
+           QURAN VERSE / INTRO SECTION
+        ============================================ */
+        #intro {
+            padding: 40px 20px;
+        }
+
+        .intro-photo {
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .intro-text {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            color: var(--white-soft);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .quran-verse {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--white-soft);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            padding-left: 0;
+        }
+
+        .quran-ref {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quran-ref .badge-red {
+            font-size: 0.6rem;
+        }
+
+        .quran-ref span:last-child {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+        }
+
+        /* ============================================
+           BRIDE & GROOM SECTION
+        ============================================ */
+        #couple {
+            padding: 40px 20px;
+        }
+
+        .couple-header {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 7vw, 2.2rem);
+            margin-bottom: 2rem;
+        }
+
+        .couple-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .couple-card {
+            text-align: center;
+        }
+
+        .couple-photo-wrap {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .couple-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .couple-card:hover .couple-photo-wrap img {
+            transform: scale(1.05);
+        }
+
+        .couple-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .couple-fullname {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .couple-parents {
+            font-size: 0.72rem;
+            color: var(--white-muted);
+            line-height: 1.5;
+            margin-bottom: 0.6rem;
+        }
+
+        .couple-ig {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: var(--white-muted);
+            font-size: 0.65rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .couple-ig:hover {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .couple-ig svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        /* ============================================
+           SAVE THE DATE / COUNTDOWN
+        ============================================ */
+        #savedate {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .savedate-header {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .savedate-datebadge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .savedate-line {
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .savedate-desc {
+            font-size: 0.78rem;
+            color: var(--white-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .countdown-box {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 16px 6px;
+            text-align: center;
+        }
+
+        .countdown-num {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .countdown-label {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-pill:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .btn-pill svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ============================================
+           EVENT DETAILS (AKAD & RESEPSI)
+        ============================================ */
+        #events {
+            padding: 30px 20px;
+        }
+
+        .event-block {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .event-block-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 6vw, 2rem);
+            margin-bottom: 0.3rem;
+        }
+
+        .event-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.2rem;
+        }
+
+        .event-subtitle {
+            font-size: 0.7rem;
+            color: var(--white-muted);
+            margin-bottom: 1rem;
+        }
+
+        .event-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+
+        .event-circle-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .event-circle-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-info-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.3rem;
+        }
+
+        .event-info-row .badge-red {
+            font-size: 0.58rem;
+        }
+
+        .event-info-name {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .event-info-date {
+            font-size: 0.78rem;
+            color: var(--white-soft);
+            margin-bottom: 0.2rem;
+        }
+
+        .event-time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--white);
+        }
+
+        .event-time-badge .time-box {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-weight: 600;
+            font-size: 0.72rem;
+        }
+
+        .event-time-badge .wib-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .event-location {
+            font-size: 0.78rem;
+            color: var(--white-soft);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-maps:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .btn-maps svg {
+            width: 13px;
+            height: 13px;
+            color: var(--red);
+        }
+
+        /* ============================================
+           CLOSING / THANK YOU
+        ============================================ */
+        #closing {
+            padding: 50px 20px 80px;
+            text-align: center;
+        }
+
+        .closing-wlabel {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 6vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .closing-names {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 7vw, 2.2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .closing-badge {
+            margin-bottom: 1rem;
+        }
+
+        .closing-msg {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            line-height: 1.7;
+            max-width: 420px;
+            margin: 0 auto 2rem;
+        }
+
+        .closing-with-love {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 2rem;
+        }
+
+        .closing-families {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .family-card {
+            text-align: center;
+        }
+
+        .family-label {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .family-name {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .family-parents {
+            font-size: 0.68rem;
+            color: var(--white-muted);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           FLOATING MUSIC BUTTON
+        ============================================ */
+        .music-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: var(--red);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 8000;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 20px rgba(212, 33, 61, 0.4);
+        }
+
+        .music-fab:hover {
+            transform: scale(1.1);
+        }
+
+        .music-fab.playing {
+            animation: fabPulse 2s infinite;
+        }
+
+        @keyframes fabPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(212, 33, 61, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 30px rgba(212, 33, 61, 0.7), 0 0 0 8px rgba(212, 33, 61, 0.15);
+            }
+        }
+
+        .music-fab svg {
+            width: 18px;
+            height: 18px;
+            color: var(--white);
+        }
+
+        .music-fab .icon-pause {
+            display: none;
+        }
+
+        .music-fab .icon-play {
+            display: block;
+        }
+
+        .music-fab.playing .icon-pause {
+            display: block;
+        }
+
+        .music-fab.playing .icon-play {
+            display: none;
+        }
+
+        /* ============================================
+           SCROLL REVEAL ANIMATIONS
+        ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-d2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-d3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-d4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ============================================
+           GLOW EFFECTS (BLUE AMBIENT EDGES)
+        ============================================ */
+        .glow-section {
+            position: relative;
+        }
+
+        .glow-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -30px;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 100, 255, 0.08), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -30px;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(270deg, rgba(0, 100, 255, 0.08), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-section>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 480px) {
+            .couple-grid {
+                gap: 12px;
+            }
+
+            .event-circle-photo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .countdown-grid {
+                gap: 8px;
+            }
+        }
+
+        @media (min-width: 601px) {
+            #main-wrapper {
+                border-left: 1px solid rgba(255, 255, 255, 0.04);
+                border-right: 1px solid rgba(255, 255, 255, 0.04);
+            }
+        }
+
+        /* ============================================
+           LOVE STORY
+        ============================================ */
+        #lovestory {
+            padding: 40px 20px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            margin-top: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--black);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.78rem;
+            color: var(--white-muted);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           GALLERY
+        ============================================ */
+        #gallery {
+            padding: 40px 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           WEDDING GIFT
+        ============================================ */
+        #gift {
+            padding: 40px 20px;
+        }
+
+        .gift-desc {
+            font-size: 0.8rem;
+            color: var(--white-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 1.5rem;
+        }
+
+        .gift-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .gift-bank-logo {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .gift-bank-info {
+            flex: 1;
+        }
+
+        .gift-bank-name {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+
+        .gift-bank-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.1rem;
+        }
+
+        .gift-bank-holder {
+            font-size: 0.7rem;
+            color: var(--white-muted);
+        }
+
+        .btn-copy {
+            padding: 6px 14px;
+            background: var(--red);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-copy:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-copy.copied {
+            background: #27ae60;
+        }
+
+        .gift-address {
+            margin-top: 1.2rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+
+        .gift-address-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .gift-address-text {
+            font-size: 0.8rem;
+            color: var(--white-soft);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           RESERVASI / RSVP
+        ============================================ */
+        #rsvp {
+            padding: 40px 20px;
+        }
+
+        .rsvp-form {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .rsvp-field label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .rsvp-field input,
+        .rsvp-field select,
+        .rsvp-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .rsvp-field input:focus,
+        .rsvp-field select:focus,
+        .rsvp-field textarea:focus {
+            border-color: var(--red);
+        }
+
+        .rsvp-field textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .rsvp-field select option {
+            background: #1a1a1a;
+            color: var(--white);
+        }
+
+        .btn-rsvp {
+            width: 100%;
+            padding: 14px;
+            background: var(--red);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-rsvp:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .rsvp-wishes-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wishes-loading {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--white-muted);
+            font-size: 0.8rem;
+        }
+
+        .wishes-loading .spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-top-color: var(--red);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .wishes-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--white-muted);
+        }
+
+        .wishes-count-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--red);
+            color: white;
+            font-weight: 700;
+            font-size: 0.65rem;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50px;
+            padding: 0 6px;
+        }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 1rem;
+            animation: wishFadeIn 0.4s ease forwards;
+        }
+
+        @keyframes wishFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wish-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+        }
+
+        .wish-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .wish-badge {
+            font-size: 0.55rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 50px;
+        }
+
+        .wish-badge.hadir {
+            background: rgba(39, 174, 96, 0.15);
+            color: #27ae60;
+        }
+
+        .wish-badge.tidak-hadir {
+            background: rgba(212, 33, 61, 0.15);
+            color: var(--red);
+        }
+
+        .wish-badge.masih-ragu {
+            background: rgba(243, 156, 18, 0.15);
+            color: #f39c12;
+        }
+
+        .wish-text {
+            font-size: 0.78rem;
+            color: var(--white-muted);
+            line-height: 1.6;
+        }
+
+        .wish-time {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 0.4rem;
+        }
+
+        .wish-guests {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: 0.15rem;
+        }
+
+        /* ============================================
+           ADMIN PANEL
+        ============================================ */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9800;
+            background: rgba(0, 0, 0, 0.97);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+
+        .admin-close {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-stat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .admin-stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .admin-stat-num.green {
+            color: #27ae60;
+        }
+
+        .admin-stat-num.red {
+            color: var(--red);
+        }
+
+        .admin-stat-num.yellow {
+            color: #f39c12;
+        }
+
+        .admin-stat-label {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 8px 10px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--white-soft);
+            vertical-align: top;
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .admin-total-guests {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .admin-total-guests span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .admin-total-guests p {
+            font-size: 0.65rem;
+            color: var(--white-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer-credit {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.6rem;
+            color: var(--white-muted);
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ============================================
+           LOVE PARTICLES
+        ============================================ */
+        #love-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 7000;
+            overflow: hidden;
+        }
+
+        .love-particle {
+            position: absolute;
+            bottom: -40px;
+            color: #ff69b4;
+            opacity: 0;
+            animation: floatUpLove linear forwards;
+            filter: drop-shadow(0 0 6px rgba(255, 105, 180, 0.7)) drop-shadow(0 0 14px rgba(255, 105, 180, 0.4)) drop-shadow(0 0 28px rgba(255, 105, 180, 0.2));
+            user-select: none;
+        }
+
+        @keyframes floatUpLove {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(0.5) rotate(0deg);
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) translateX(var(--drift)) scale(1) rotate(var(--rotate-end));
+            }
+        }
+    </style>
+</head>
+
+<body class="no-scroll">
+
+    <!-- LOVE PARTICLES CONTAINER -->
+    <div id="love-particles"></div>
+
+    <!-- ============================================
+         COVER / ENVELOPE
+    ============================================ -->
+    <div id="cover">
+        <p class="cover-the">The</p>
+        <h1 class="cover-wedding">WEDDING</h1>
+        <p class="cover-names">Lastri & Iwan</p>
+
+        <div class="cover-photos">
+            <div class="cover-photo-box">
+                <img src="assets/pink.png" alt="Lastri">
+            </div>
+            <div class="cover-photo-box">
+                <img src="assets/blue.png" alt="Budi">
+            </div>
+        </div>
+
+        <p class="cover-kepada">Kepada Yth.</p>
+        <p class="cover-tamu">Bapak/Ibu/Saudara/i</p>
+
+        <button class="btn-buka" id="btnBuka" onclick="openInvitation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M22 4L12 13 2 4"></path>
+            </svg>
+            Buka Undangan
+        </button>
+    </div>
+
+    <!-- ============================================
+         MAIN WRAPPER
+    ============================================ -->
+    <div id="main-wrapper">
+
+        <!-- HERO / OPENING -->
+        <section id="hero">
+            <img src="assets/foto1.JPG" alt="Lastri & Budi" class="hero-photo">
+            <div class="hero-content">
+                <p class="hero-the reveal">THE</p>
+                <h2 class="hero-wedding reveal reveal-d1">WEDDING</h2>
+                <p class="hero-names reveal reveal-d2">Lastri & Iwan</p>
+
+                <div class="hero-date-row reveal reveal-d3">
+                    <span class="badge-red">Coming Soon</span>
+                    <span class="hero-date-text">Kamis, 2 April 2026</span>
+                </div>
+
+                <p class="hero-desc reveal reveal-d3">Maha Suci Allah yang telah menciptakan makhluk-Nya
+                    berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi pernikahan kami:</p>
+
+                <div class="nav-pills reveal reveal-d4">
+                    <a class="nav-pill" href="#couple">Happy Couple</a>
+                    <a class="nav-pill" href="#savedate">Date & Location</a>
+                    <a class="nav-pill" href="#lovestory">Love Story</a>
+                    <a class="nav-pill" href="#gallery">Gallery</a>
+                    <a class="nav-pill" href="#gift">Gift</a>
+                    <a class="nav-pill" href="#rsvp">Wishes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRO / QURAN VERSE -->
+        <section id="intro" class="section glow-section">
+            <img src="assets/foto2.JPG" alt="Lastri & Budi" class="intro-photo reveal">
+
+            <p class="intro-text reveal reveal-d1">Setelah Lastri dan Iwan dipertemukan dalam situasi yang tepat, di
+                mana keduanya telah siap untuk memulai hubungan bersama, tibalah mereka di awal perjalanan baru menuju
+                pernikahan.</p>
+
+            <p class="quran-verse reveal reveal-d2">" Dan di antara tanda-tanda kekuasaan-Nya diciptakan-Nya untukmu
+                pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan dijadikannya kasih sayang di
+                antara kamu. Sesungguhnya yang demikian menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang
+                berpikir. "</p>
+
+            <div class="quran-ref reveal reveal-d3">
+                <span class="badge-red">Qur'an Surah</span>
+                <span>Ar-Rum: 21</span>
+            </div>
+        </section>
+
+        <!-- BRIDE & GROOM -->
+        <section id="couple" class="section glow-section">
+            <h2 class="couple-header reveal">BRIDE & GROOM</h2>
+            <div class="couple-grid">
+                <!-- Mempelai Wanita -->
+                <div class="couple-card reveal reveal-d1">
+                    <div class="couple-photo-wrap">
+                        <img src="assets/foto12.png" alt="Lastri" loading="lazy">
+                    </div>
+                    <span class="couple-badge">Lastri</span>
+                    <h3 class="couple-fullname">Lastri Fitriani</h3>
+                    <p class="couple-parents">Putri ke-enam (Bungsu) dari<br>Bapak Apip (Alm.) & Ibu Ehah</p>
+                    <a href="https://www.instagram.com/lastrii_ftrn/" target="_blank" rel="noopener" class="couple-ig">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        lastri_ftrn
+                    </a>
+                </div>
+                <!-- Mempelai Pria -->
+                <div class="couple-card reveal reveal-d2">
+                    <div class="couple-photo-wrap">
+                        <img src="assets/foto11.png" alt="Budi" loading="lazy">
+                    </div>
+                    <span class="couple-badge">Iwan</span>
+                    <h3 class="couple-fullname">Iwan</h3>
+                    <p class="couple-parents">Putra ke-tiga (Bungsu) dari<br>Bapak Herman & Ibu Jale</p>
+                    <a href="https://www.instagram.com/uwannnn_09/" target="_blank" rel="noopener" class="couple-ig">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        uwannnn_09
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAVE THE DATE / COUNTDOWN -->
+        <section id="savedate" class="section glow-section">
+            <p class="section-subtitle reveal">Save The Date</p>
+            <h2 class="savedate-header reveal reveal-d1">Save The Date</h2>
+
+            <div class="savedate-datebadge reveal reveal-d2">
+                <div class="savedate-line"></div>
+                <span class="badge-red">Kamis,</span>
+                <span class="hero-date-text">2 April 2026</span>
+                <div class="savedate-line"></div>
+            </div>
+
+            <p class="savedate-desc reveal reveal-d2">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+                Bapak/Ibu/Saudara/i, untuk menghadiri acara pernikahan kami:</p>
+
+            <div class="countdown-grid reveal reveal-d3">
+                <div class="countdown-box">
+                    <div class="countdown-num" id="cdDays">00</div>
+                    <div class="countdown-label">Hari</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-num" id="cdHours">00</div>
+                    <div class="countdown-label">Jam</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-num" id="cdMinutes">00</div>
+                    <div class="countdown-label">Menit</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-num" id="cdSeconds">00</div>
+                    <div class="countdown-label">Detik</div>
+                </div>
+            </div>
+
+            <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Lastri%20%26%20Budi&dates=20260402T010000Z/20260402T090000Z&details=Undangan%20Pernikahan%20Lastri%20%26%20Budi"
+                target="_blank" rel="noopener" class="btn-pill reveal reveal-d4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Save to Calendar
+            </a>
+        </section>
+
+        <!-- EVENT DETAILS -->
+        <section id="events" class="section glow-section">
+            <!-- AKAD NIKAH -->
+            <div class="event-block reveal">
+                <h2 class="event-block-title">AKAD NIKAH</h2>
+                <div class="event-divider"></div>
+                <p class="event-subtitle">Yang akan dilaksanakan pada :</p>
+
+                <div class="event-row">
+                    <div class="event-circle-photo">
+                        <img src="assets/foto3.JPG" alt="Akad">
+                    </div>
+                    <div class="event-info">
+                        <div class="event-info-row">
+                            <span class="badge-red">Acara:</span>
+                            <span class="event-info-name">Akad Nikah</span>
+                        </div>
+                        <p class="event-info-date">Kamis, 2 April 2026</p>
+                        <div class="event-time-badge">
+                            Pukul: <span class="time-box">08.00 - 09.00</span> <span class="wib-badge">WIB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="event-location">Kediaman Mempelai Wanita<br>Kp. Cisaung, RT/RW 02/06, Desa Sukajaya, Kec.
+                    Sukaresmi, Kab. Garut, 44163</p>
+
+                <a href="https://maps.app.goo.gl/hyFvU8cVoCGmrF7k6" target="_blank" rel="noopener" class="btn-maps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Google Maps
+                </a>
+            </div>
+
+            <!-- RESEPSI -->
+            <div class="event-block reveal reveal-d2">
+                <h2 class="event-block-title">RESEPSI PERNIKAHAN</h2>
+                <div class="event-divider"></div>
+
+                <div class="event-row">
+                    <div class="event-circle-photo">
+                        <img src="assets/foto4.JPG" alt="Resepsi">
+                    </div>
+                    <div class="event-info">
+                        <div class="event-info-row">
+                            <span class="badge-red">Acara:</span>
+                            <span class="event-info-name">Resepsi Pernikahan</span>
+                        </div>
+                        <p class="event-info-date">Kamis, 2 April 2026</p>
+                        <div class="event-time-badge">
+                            Pukul: <span class="time-box">10.00 - Selesai</span> <span class="wib-badge">WIB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="event-location">Kediaman Mempelai Wanita<br>Kp. Cisaung, RT/RW 02/06, Desa Sukajaya, Kec.
+                    Sukaresmi, Kab. Garut, 44163</p>
+
+                <a href="https://maps.app.goo.gl/hyFvU8cVoCGmrF7k6" target="_blank" rel="noopener" class="btn-maps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Google Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- OUR LOVE STORY -->
+        <section id="lovestory" class="section glow-section">
+            <h2 class="event-block-title reveal">OUR LOVE STORY</h2>
+            <div class="event-divider reveal"></div>
+            <p class="event-subtitle reveal reveal-d1">Tidak ada yang kebetulan di dunia ini, semua sudah tersusun rapi
+                oleh sang Maha Kuasa.</p>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-date">Juni 2019</p>
+                    <h3 class="timeline-title">Pertama Kali Bertemu</h3>
+                    <p class="timeline-desc">Banyak yang mengira kami adalah dua orang yang baru dipertemukan. Padahal,
+                        ia adalah seseorang yang pernah kusebut sebagai masa lalu. Waktu membawa kami berjalan di jalan
+                        yang berbeda, bertemu dengan cerita dan orang-orang baru. Bertahun-tahun berlalu hingga akhirnya
+                        takdir mempertemukan kami kembali. Kami percaya, setiap pertemuan bukanlah sebuah kebetulan,
+                        melainkan bagian dari rencana indah yang telah ditetapkan oleh-Nya.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-date">November 2022</p>
+                    <h3 class="timeline-title">Memulai Hubungan</h3>
+                    <p class="timeline-desc">Kami kembali saling menyapa melalui media sosial.
+                        Dari sapaan sederhana itu, kami memutuskan untuk bertemu dan mengenal satu sama lain kembali.
+                        Seiring berjalannya waktu, kami belajar untuk saling menerima, memahami, dan menjadi lebih bijak
+                        dalam menghadapi kehidupan. Banyak cerita yang kami lalui bersama, penuh warna, kadang drama,
+                        namun selalu membawa kami semakin dekat.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-date">Desember 2025</p>
+                    <h3 class="timeline-title">Lamaran</h3>
+                    <p class="timeline-desc">Hampir tiga tahun kami berjalan bersama, hingga akhirnya hati kami mantap
+                        untuk melangkah ke fase yang lebih serius. Dengan penuh syukur, pada bulan Desember 2025 kami
+                        mempertemukan kedua keluarga dalam sebuah pertemuan yang hangat dan penuh doa, sebagai langkah
+                        awal menuju ikatan yang lebih sakral.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-date">April 2026</p>
+                    <h3 class="timeline-title">Hari Bahagia</h3>
+                    <p class="timeline-desc">Kami percaya, setiap perjalanan yang telah dilalui adalah bagian dari
+                        kehendak-Nya. Dari pertemuan yang tak disangka, hingga akhirnya membawa kami pada keputusan
+                        untuk menyatukan dua hati dalam satu tujuan dan satu doa. Dengan penuh syukur dan sukacita, kami
+                        membagikan sepenggal kisah cinta ini sebagai awal dari perjalanan baru yang akan kami jalani
+                        bersama.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR GALLERY -->
+        <section id="gallery" class="section glow-section">
+            <h2 class="event-block-title reveal">OUR GALLERY</h2>
+            <div class="event-divider reveal"></div>
+
+            <div class="gallery-grid reveal reveal-d1">
+                <div class="gallery-item" onclick="openLightbox('assets/foto9.JPG')">
+                    <img src="assets/foto9.JPG" alt="Gallery 1" loading="lazy">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('assets/foto10.jpeg')">
+                    <img src="assets/foto10.jpeg" alt="Gallery 2" loading="lazy">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('assets/foto7.JPG')">
+                    <img src="assets/foto7.JPG" alt="Gallery 3" loading="lazy">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('assets/foto6.jpeg')">
+                    <img src="assets/foto6.jpeg" alt="Gallery 4" loading="lazy">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('assets/foto8.JPG')">
+                    <img src="assets/foto8.JPG" alt="Gallery 5" loading="lazy">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('assets/foto5.jpeg')">
+                    <img src="assets/foto5.jpeg" alt="Gallery 6" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING GIFT -->
+        <section id="gift" class="section glow-section">
+            <h2 class="event-block-title reveal">WEDDING GIFT</h2>
+            <div class="event-divider reveal"></div>
+            <p class="gift-desc reveal reveal-d1">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun
+                jika memberi adalah ungkapan tanda kasih, kami dengan senang hati menerimanya.</p>
+
+            <div class="gift-cards">
+                <div class="gift-card reveal reveal-d2">
+                    <div class="gift-bank-logo">BCA</div>
+                    <div class="gift-bank-info">
+                        <p class="gift-bank-name">Bank BCA</p>
+                        <p class="gift-bank-number" id="rek1">3790910299</p>
+                        <p class="gift-bank-holder">a.n Lastri fitriani</p>
+                    </div>
+                    <button class="btn-copy" onclick="copyRek('3790910299', this)">COPY</button>
+                </div>
+                <div class="gift-card reveal reveal-d2">
+                    <div class="gift-bank-logo">DANA</div>
+                    <div class="gift-bank-info">
+                        <p class="gift-bank-name">DANA</p>
+                        <p class="gift-bank-number" id="rek1">083897385081</p>
+                        <p class="gift-bank-holder">a.n ehah</p>
+                    </div>
+                    <button class="btn-copy" onclick="copyRek('083897385081', this)">COPY</button>
+                </div>
+                <div class="gift-card reveal reveal-d3">
+                    <div class="gift-bank-logo">DANA</div>
+                    <div class="gift-bank-info">
+                        <p class="gift-bank-name">DANA</p>
+                        <p class="gift-bank-number" id="rek2">081214189985</p>
+                        <p class="gift-bank-holder">a.n iwan</p>
+                    </div>
+                    <button class="btn-copy" onclick="copyRek('081214189985', this)">COPY</button>
+                </div>
+            </div>
+
+            <div class="gift-address reveal reveal-d3">
+                <p class="gift-address-label">Kirim Hadiah</p>
+                <p class="gift-address-text">Kp. Cisaung RT/RW 02/06, Desa Sukajaya, Kec. Sukaresmi, Kab. Garut, 44163
+                </p>
+                <button class="btn-copy"
+                    onclick="copyRek('Kp. Cisaung RT/RW 02/06, Desa Sukajaya, Kec. Sukaresmi, Kab. Garut, 44163', this)"
+                    style="margin-top:8px;">COPY ALAMAT</button>
+            </div>
+        </section>
+
+        <!-- RESERVASI / RSVP & WISHES -->
+        <section id="rsvp" class="section glow-section">
+            <h2 class="event-block-title reveal">WEDDING WISHES</h2>
+            <div class="event-divider reveal"></div>
+            <p class="gift-desc reveal reveal-d1">Tuliskan harapan dan doa terbaik Anda untuk kedua mempelai melalui
+                kolom berikut:</p>
+
+            <form class="rsvp-form reveal reveal-d2" id="rsvpForm" onsubmit="submitRSVP(event)">
+                <div class="rsvp-field">
+                    <label for="rsvpName">Nama</label>
+                    <input type="text" id="rsvpName" placeholder="Nama lengkap Anda" required>
+                </div>
+                <div class="rsvp-field">
+                    <label for="rsvpAttend">Kehadiran</label>
+                    <select id="rsvpAttend" required>
+                        <option value="" disabled selected>Konfirmasi kehadiran</option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak Hadir">Tidak Hadir</option>
+                        <option value="Masih Ragu">Masih Ragu</option>
+                    </select>
+                </div>
+                <div class="rsvp-field">
+                    <label for="rsvpGuests">Jumlah Tamu</label>
+                    <select id="rsvpGuests">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                    </select>
+                </div>
+                <div class="rsvp-field">
+                    <label for="rsvpMessage">Ucapan & Doa</label>
+                    <textarea id="rsvpMessage" placeholder="Tulis ucapan dan doa Anda..." required></textarea>
+                </div>
+                <button type="submit" class="btn-rsvp">Kirim Ucapan</button>
+            </form>
+
+            <div class="wishes-count reveal reveal-d3" id="wishesCount" style="display:none;">
+                <span class="wishes-count-num" id="wishesCountNum">0</span>
+                <span>Ucapan & Doa</span>
+            </div>
+
+            <div class="rsvp-wishes-list" id="wishesList">
+                <div class="wishes-loading" id="wishesLoading">
+                    <div class="spinner"></div>
+                    <p>Memuat ucapan...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOSING / THANK YOU -->
+        <section id="closing" class="section glow-section">
+            <p class="closing-wlabel reveal">The Wedding of</p>
+            <h2 class="closing-names reveal reveal-d1">Lastri & Iwan</h2>
+            <div class="closing-badge reveal reveal-d2">
+                <span class="badge-red">Terima Kasih</span>
+            </div>
+            <p class="closing-msg reveal reveal-d2">Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila
+                Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan doa restu kepada kami.</p>
+
+            <p class="closing-with-love reveal reveal-d3">WITH LOVE</p>
+
+            <div class="closing-families reveal reveal-d3">
+                <div class="family-card">
+                    <p class="family-label">Keluarga Besar</p>
+                    <p class="family-name">Lastri Fitriani</p>
+                    <p class="family-parents">Bapak Apip (Alm) & Ibu Ehah</p>
+                </div>
+                <div class="family-card">
+                    <p class="family-label">Keluarga Besar</p>
+                    <p class="family-name">Iwan</p>
+                    <p class="family-parents">Bapak Herman & Ibu Jale</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-credit">Made with aceng</div>
+
+        <!-- ADMIN PANEL -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2 class="admin-title">📋 Data RSVP</h2>
+                <button class="admin-close" onclick="closeAdmin()">✕</button>
+            </div>
+            <div class="admin-stats" id="adminStats">
+                <div class="admin-stat">
+                    <div class="admin-stat-num green" id="statHadir">0</div>
+                    <div class="admin-stat-label">Hadir</div>
+                </div>
+                <div class="admin-stat">
+                    <div class="admin-stat-num red" id="statTidak">0</div>
+                    <div class="admin-stat-label">Tidak Hadir</div>
+                </div>
+                <div class="admin-stat">
+                    <div class="admin-stat-num yellow" id="statRagu">0</div>
+                    <div class="admin-stat-label">Masih Ragu</div>
+                </div>
+            </div>
+            <div class="admin-total-guests" id="adminTotalGuests">
+                <span>0</span>
+                <p>Total Estimasi Tamu Hadir</p>
+            </div>
+            <div style="overflow-x:auto; margin-top:1rem;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Kehadiran</th>
+                            <th>Jumlah</th>
+                            <th>Ucapan</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="Gallery">
+    </div>
+
+    <!-- FLOATING MUSIC BUTTON -->
+    <button class="music-fab" id="musicFab" onclick="toggleMusic()" aria-label="Musik">
+        <!-- Play Icon -->
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5,3 19,12 5,21"></polygon>
+        </svg>
+        <!-- Pause Icon -->
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+    </button>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="batassenja.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        /* ============================================
+           VARIABLES
+        ============================================ */
+        const bgMusic = document.getElementById('bgMusic');
+        const musicFab = document.getElementById('musicFab');
+        const cover = document.getElementById('cover');
+        let isMusicPlaying = false;
+
+        /* ============================================
+           OPEN INVITATION
+        ============================================ */
+        function openInvitation() {
+            // Hide cover with animation
+            cover.classList.add('hidden');
+            document.body.classList.remove('no-scroll');
+
+            // Scroll to hero
+            document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+
+            // Auto play music
+            bgMusic.volume = 0.4;
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicFab.classList.add('playing');
+            }).catch(() => { });
+
+            // Remove cover from DOM after animation
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 900);
+        }
+
+        /* ============================================
+           TOGGLE MUSIC
+        ============================================ */
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                musicFab.classList.remove('playing');
+            } else {
+                bgMusic.volume = 0.4;
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicFab.classList.add('playing');
+                }).catch(() => { });
+            }
+        }
+
+        /* ============================================
+           COUNTDOWN TIMER
+        ============================================ */
+        const weddingDate = new Date('2026-04-02T08:00:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = weddingDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cdDays').textContent = '0';
+                document.getElementById('cdHours').textContent = '0';
+                document.getElementById('cdMinutes').textContent = '0';
+                document.getElementById('cdSeconds').textContent = '0';
+                return;
+            }
+
+            const d = Math.floor(diff / (86400000));
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            document.getElementById('cdDays').textContent = d;
+            document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* ============================================
+           SCROLL REVEAL
+        ============================================ */
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        /* ============================================
+           SMOOTH SCROLL FOR NAV PILLS
+        ============================================ */
+        /* ============================================
+           GALLERY LIGHTBOX
+        ============================================ */
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        /* ============================================
+           COPY TO CLIPBOARD
+        ============================================ */
+        function copyRek(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'COPIED!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = text.length > 20 ? 'COPY ALAMAT' : 'COPY';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        /* ============================================
+           FIREBASE CONFIG & INIT
+        ============================================ */
+        const firebaseConfig = {
+            apiKey: "AIzaSyAVG9eOx6KBk4efH9LXsyfC95Pfuje2lyM",
+            authDomain: "wedding-lastri-iwan.firebaseapp.com",
+            databaseURL: "https://wedding-lastri-iwan-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "wedding-lastri-iwan",
+            storageBucket: "wedding-lastri-iwan.firebasestorage.app",
+            messagingSenderId: "557445081920",
+            appId: "1:557445081920:web:5d79e9823228dd99a2e8a5",
+            measurementId: "G-Y2VPH8T637"
+        }
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig)
+        const db = firebase.database()
+        const wishesRef = db.ref("wishes")
+
+        /* ============================================
+           WISHES - FIREBASE REALTIME DATABASE
+        ============================================ */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getBadgeClass(attend) {
+            if (attend === 'Hadir') return 'hadir';
+            if (attend === 'Tidak Hadir') return 'tidak-hadir';
+            return 'masih-ragu';
+        }
+
+        function formatTime(isoString) {
+            try {
+                const date = new Date(isoString);
+                const now = new Date();
+                const diff = now - date;
+                const mins = Math.floor(diff / 60000);
+                const hours = Math.floor(diff / 3600000);
+                const days = Math.floor(diff / 86400000);
+
+                if (mins < 1) return 'Baru saja';
+                if (mins < 60) return `${mins} menit lalu`;
+                if (hours < 24) return `${hours} jam lalu`;
+                if (days < 7) return `${days} hari lalu`;
+                return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            } catch {
+                return '';
+            }
+        }
+
+        // Render wishes from Firebase snapshot
+        function renderWishes(wishesArray) {
+            const list = document.getElementById('wishesList');
+            const loading = document.getElementById('wishesLoading');
+            const countEl = document.getElementById('wishesCount');
+            const countNum = document.getElementById('wishesCountNum');
+
+            if (loading) loading.style.display = 'none';
+            countEl.style.display = 'flex';
+            countNum.textContent = wishesArray.length;
+
+            list.innerHTML = '';
+            wishesArray.forEach((w, idx) => {
+                const safeN = escapeHtml(w.name);
+                const safeM = escapeHtml(w.message);
+                const safeA = escapeHtml(w.attend);
+                const badgeClass = getBadgeClass(w.attend);
+                const timeStr = formatTime(w.time);
+                const guestsStr = w.guests ? `${w.guests} Orang` : '';
+
+                list.insertAdjacentHTML('beforeend', `<div class="wish-item" style="animation-delay: ${idx * 0.05}s">
+                    <div class="wish-header">
+                        <span class="wish-name">${safeN}</span>
+                        <span class="wish-badge ${badgeClass}">${safeA}</span>
+                    </div>
+                    <p class="wish-text">${safeM}</p>
+                    ${timeStr ? `<p class="wish-time">${timeStr}</p>` : ''}
+                    ${guestsStr ? `<p class="wish-guests">👥 ${guestsStr}</p>` : ''}
+                </div>`);
+            });
+        }
+
+        // Listen for real-time updates from Firebase
+        wishesRef.orderByChild('time').on('value', (snapshot) => {
+            const data = snapshot.val();
+            let wishesArray = [];
+            if (data) {
+                wishesArray = Object.values(data).sort((a, b) => {
+                    return new Date(b.time) - new Date(a.time);
+                });
+            }
+            renderWishes(wishesArray);
+
+            // Update admin panel if open
+            if (document.getElementById('adminPanel').classList.contains('active')) {
+                renderAdminData(wishesArray);
+            }
+        });
+
+        // Handle form submission → push to Firebase
+        function submitRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvpName').value.trim();
+            const attend = document.getElementById('rsvpAttend').value;
+            const guests = document.getElementById('rsvpGuests').value;
+            const message = document.getElementById('rsvpMessage').value.trim();
+
+            if (!name || !attend || !message) return;
+
+            const btn = document.querySelector('.btn-rsvp');
+            btn.textContent = 'MENGIRIM...';
+            btn.disabled = true;
+
+            // Push the new wish to Firebase
+            wishesRef.push({
+                name,
+                attend,
+                guests: parseInt(guests) || 1,
+                message,
+                time: new Date().toISOString()
+            }).then(() => {
+                // Reset form
+                document.getElementById('rsvpForm').reset();
+
+                // Success feedback
+                btn.textContent = '✓ TERKIRIM!';
+                btn.style.background = '#27ae60';
+                btn.disabled = false;
+                setTimeout(() => {
+                    btn.textContent = 'KIRIM UCAPAN';
+                    btn.style.background = '';
+                }, 2000);
+            }).catch((err) => {
+                console.error('Error sending wish:', err);
+                btn.textContent = 'GAGAL, COBA LAGI';
+                btn.style.background = '#e74c3c';
+                btn.disabled = false;
+                setTimeout(() => {
+                    btn.textContent = 'KIRIM UCAPAN';
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        /* ============================================
+           ADMIN PANEL (for the couple)
+        ============================================ */
+        function renderAdminData(wishesArray) {
+            const hadir = wishesArray.filter(w => w.attend === 'Hadir');
+            const tidak = wishesArray.filter(w => w.attend === 'Tidak Hadir');
+            const ragu = wishesArray.filter(w => w.attend === 'Masih Ragu');
+
+            document.getElementById('statHadir').textContent = hadir.length;
+            document.getElementById('statTidak').textContent = tidak.length;
+            document.getElementById('statRagu').textContent = ragu.length;
+
+            // Total estimated guests (only those attending)
+            const totalGuests = hadir.reduce((sum, w) => sum + (parseInt(w.guests) || 1), 0);
+            document.querySelector('#adminTotalGuests span').textContent = totalGuests;
+
+            // Table
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            wishesArray.forEach((w, i) => {
+                const time = new Date(w.time).toLocaleString('id-ID', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+                tbody.insertAdjacentHTML('beforeend', `<tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${escapeHtml(w.name)}</strong></td>
+                    <td><span class="wish-badge ${getBadgeClass(w.attend)}">${escapeHtml(w.attend)}</span></td>
+                    <td>${w.guests || 1}</td>
+                    <td>${escapeHtml(w.message)}</td>
+                    <td style="white-space:nowrap;">${time}</td>
+                </tr>`);
+            });
+        }
+
+        function openAdmin() {
+            document.getElementById('adminPanel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Fetch latest data
+            wishesRef.once('value', (snapshot) => {
+                const data = snapshot.val();
+                let wishesArray = [];
+                if (data) {
+                    wishesArray = Object.values(data).sort((a, b) => new Date(b.time) - new Date(a.time));
+                }
+                renderAdminData(wishesArray);
+            });
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Open admin panel with URL parameter: ?admin=true
+        if (new URLSearchParams(window.location.search).get('admin') === 'true') {
+            // Show admin button on the page
+            const adminBtn = document.createElement('button');
+            adminBtn.textContent = '📋 Lihat Data RSVP';
+            adminBtn.style.cssText = `
+                position:fixed; bottom:20px; left:20px; z-index:8000;
+                padding:10px 18px; background:var(--red); border:none;
+                border-radius:50px; color:white; font-family:var(--font-sans);
+                font-size:0.65rem; font-weight:700; letter-spacing:1px;
+                cursor:pointer; box-shadow:0 4px 20px rgba(212,33,61,0.4);
+                transition: all 0.3s;
+            `;
+            adminBtn.onclick = openAdmin;
+            document.body.appendChild(adminBtn);
+        }
+
+        /* ============================================
+           NAV PILLS SMOOTH SCROLL
+        ============================================ */
+        document.querySelectorAll('.nav-pill').forEach(pill => {
+            pill.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        /* ============================================
+           LOVE PARTICLES GENERATOR
+        ============================================ */
+        (function initLoveParticles() {
+            const container = document.getElementById('love-particles');
+            const hearts = ['❤', '♥', '💕', '💗', '💖'];
+            const MAX_PARTICLES = 25;
+            let activeParticles = 0;
+
+            function createParticle() {
+                if (activeParticles >= MAX_PARTICLES) return;
+
+                const el = document.createElement('span');
+                el.classList.add('love-particle');
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                // Random properties
+                const size = Math.random() * 14 + 10; // 10-24px
+                const left = Math.random() * 100; // 0-100%
+                const duration = Math.random() * 8 + 10; // 10-18s (slow)
+                const delay = Math.random() * 2;
+                const drift = (Math.random() - 0.5) * 120; // horizontal sway
+                const rotateEnd = (Math.random() - 0.5) * 90; // subtle rotation
+
+                el.style.fontSize = size + 'px';
+                el.style.left = left + '%';
+                el.style.animationDuration = duration + 's';
+                el.style.animationDelay = delay + 's';
+                el.style.setProperty('--drift', drift + 'px');
+                el.style.setProperty('--rotate-end', rotateEnd + 'deg');
+
+                container.appendChild(el);
+                activeParticles++;
+
+                // Remove after animation completes
+                el.addEventListener('animationend', () => {
+                    el.remove();
+                    activeParticles--;
+                });
+            }
+
+            // Spawn particles at intervals
+            setInterval(createParticle, 1200);
+
+            // Initial burst of a few particles
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createParticle, i * 400);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>
